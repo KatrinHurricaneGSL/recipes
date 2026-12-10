@@ -34,7 +34,7 @@ const searchInput = checkElement(
 const pagination = document.querySelector(".pagination");
 let currentPage = 1;
 
-const updateSearchButton = () => {
+const updateResetButton = () => {
   if (searchInput.value.trim()) {
     resetButton.removeAttribute("disabled");
   } else {
@@ -103,7 +103,7 @@ const renderCards = (recipes: RecipeType[]) => {
   }
 };
 
-const loadCards = async (props?: LoadProps) => {
+const loadCards = async (props: LoadProps) => {
   try {
     setLoading(true);
 
@@ -116,7 +116,6 @@ const loadCards = async (props?: LoadProps) => {
     countRecipes.textContent = result.total.toString();
 
     renderPagination(result.total, props?.currentPage || 1);
-    setActivePageButton(props?.currentPage || 1);
 
     if (result.recipes.length === 0) {
       empty.classList.remove("empty--hidden");
@@ -201,32 +200,17 @@ const setPage = (page: number): void => {
   window.history.replaceState(null, "", url);
 };
 
-const setActivePageButton = (currentPage: number) => {
-  const paginationButtons =
-    document.querySelectorAll<HTMLButtonElement>(".pagination button");
-  for (const button of paginationButtons) {
-    const buttonPage = button.dataset.page;
-    if (buttonPage) {
-      if (Number(buttonPage) === currentPage) {
-        button.classList.add("active");
-      } else {
-        button.classList.remove("active");
-      }
-    }
-  }
-};
-
 searchInput.addEventListener("input", () => {
   fetchCards({ search: searchInput.value, currentPage: 1 });
   setSearchUrl(searchInput.value);
-  updateSearchButton();
+  updateResetButton();
 });
 
 resetButton.addEventListener("click", () => {
   searchInput.value = "";
   setPage(1);
-  updateSearchButton();
-  fetchCards();
+  updateResetButton();
+  fetchCards({ currentPage: 1 });
   setSearchUrl();
 });
 
@@ -239,7 +223,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   const page = getPage();
   currentPage = page;
 
-  updateSearchButton();
+  updateResetButton();
   fetchCards({ search: search, currentPage: currentPage });
 });
 

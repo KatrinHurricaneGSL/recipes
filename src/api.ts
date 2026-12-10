@@ -8,7 +8,7 @@ import type {
 const baseUrl = "https://dummyjson.com";
 
 export async function getRecipes(
-  { search = "", currentPage = 1 }: LoadProps = { currentPage: 1 },
+  { search = "", currentPage = 1 }: LoadProps
 ): Promise<RecipesResponse> {
   const endpoint = search.trim() ? "/recipes/search" : "/recipes";
 
