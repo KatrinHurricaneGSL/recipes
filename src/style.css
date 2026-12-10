@@ -179,6 +179,10 @@ input {
   font-weight: 600;
 }
 
+.results-count__value {
+  vertical-align: middle;
+}
+
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -264,8 +268,9 @@ input {
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .time-meta {
